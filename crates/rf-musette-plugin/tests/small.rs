@@ -11,6 +11,22 @@ fn interface() -> Value {
 }
 
 #[test]
+fn all_small_symbols_have_three_distinct_optical_drawings() {
+    let ui = interface();
+    for symbol in ui["symbols"].as_array().unwrap() {
+        let mut drawings = BTreeSet::new();
+        for size in ["small", "medium", "large"] {
+            let id = &symbol["id"];
+            let svg = symbol[size]
+                .as_str()
+                .unwrap_or_else(|| panic!("{id} lacks {size}"));
+            assert!(svg.starts_with("<svg ") && svg.ends_with("</svg>"));
+            assert!(drawings.insert(svg), "{id} repeats its {size} drawing");
+        }
+    }
+}
+
+#[test]
 fn program_cards_and_controls_cover_the_factory_instrument() {
     let ui = interface();
     let cards = ui["programs"]["items"].as_array().unwrap();
@@ -73,15 +89,25 @@ fn register_frames_follow_choice_order_and_show_the_open_ranks() {
             } else {
                 ["18 32", "18 24", "30 20", "18 16", "18 8"]
             };
-            let drawing = symbol["small"].as_str().unwrap();
-            for (origin, sounding) in dot_origins.into_iter().zip(ranks) {
-                assert_eq!(
-                    drawing.contains(&format!("M{origin}a")),
-                    sounding,
-                    "{name} at {origin}"
-                );
+            for size in ["small", "medium", "large"] {
+                let drawing = symbol[size].as_str().unwrap();
+                let origins = match (index == REGISTER, size) {
+                    (true, "medium") => ["17 32", "8 20", "17 20", "26 20", "17 8"],
+                    (true, "large") => ["17.4 32", "8.4 20", "17.4 20", "26.4 20", "17.4 8"],
+                    (false, "medium") => {
+                        ["18 33.5", "18 24.5", "30.25 20", "18 15.5", "18 6.5"]
+                    }
+                    _ => dot_origins,
+                };
+                for (origin, sounding) in origins.into_iter().zip(ranks) {
+                    assert_eq!(
+                        drawing.contains(&format!("M{origin}a")),
+                        sounding,
+                        "{name} ({size}) at {origin}"
+                    );
+                }
+                assert!(seen.insert(drawing), "{name} repeats another register");
             }
-            assert!(seen.insert(drawing), "{name} repeats another register");
         }
     }
 }

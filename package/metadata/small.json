@@ -1,6 +1,50 @@
 {
   "schema_version": 2,
   "plugin_id": "org.rackforge.musette",
+  "actions": [
+    { "id": "clarinet", "label": "Clarinet", "parameter": "register", "choice": 11, "color": "cyan" },
+    { "id": "celeste", "label": "Celeste", "parameter": "register", "choice": 12, "color": "violet" },
+    { "id": "bassoon", "label": "Bassoon", "parameter": "register", "choice": 0, "color": "amber" },
+    { "id": "bandoneon", "label": "Bandoneon", "parameter": "register", "choice": 1, "color": "amber" },
+    { "id": "cello", "label": "Cello", "parameter": "register", "choice": 2, "color": "amber" },
+    { "id": "piccolo", "label": "Piccolo", "parameter": "register", "choice": 13, "color": "cyan" },
+    { "id": "organ", "label": "Organ", "parameter": "register", "choice": 4, "color": "green" },
+    { "id": "oboe", "label": "Oboe", "parameter": "register", "choice": 10, "color": "cyan" },
+    { "id": "cassotto", "label": "Cassotto", "parameter": "cassotto", "choice": 1, "alternate": 0, "color": "amber" },
+    { "id": "free-bass", "label": "Free Bass", "parameter": "bass_system", "choice": 1, "alternate": 0, "color": "blue" },
+    { "id": "harmonium", "label": "Harmonium", "parameter": "register", "choice": 3, "color": "green" },
+    { "id": "violin", "label": "Violin", "parameter": "register", "choice": 9, "color": "cyan" },
+    { "id": "tremolo", "label": "Tremolo", "parameter": "register", "choice": 7, "color": "violet" },
+    { "id": "musette", "label": "Musette", "parameter": "register", "choice": 8, "color": "violet" },
+    { "id": "accordion", "label": "Accordion", "parameter": "register", "choice": 5, "color": "green" },
+    { "id": "master", "label": "Master", "parameter": "register", "choice": 6, "color": "red" },
+    {
+      "id": "bass-register", "label": "Bass Reg", "parameter": "bass_register",
+      "cycle": [
+        { "choice": 0, "color": "cyan" },
+        { "choice": 1, "color": "blue" },
+        { "choice": 2, "color": "violet" },
+        { "choice": 3, "color": "red" },
+        { "choice": 4, "color": "green" },
+        { "choice": 5, "color": "amber" },
+        { "choice": 6, "color": "violet" }
+      ]
+    },
+    { "id": "key-touch", "label": "Key Touch", "parameter": "key_touch", "choice": 1, "alternate": 0, "color": "green" },
+    {
+      "id": "microphones", "label": "Mics", "parameter": "mic_layout",
+      "cycle": [
+        { "choice": 0, "color": "amber" },
+        { "choice": 1, "color": "green" },
+        { "choice": 2, "color": "cyan" },
+        { "choice": 3, "color": "blue" },
+        { "choice": 4, "color": "violet" },
+        { "choice": 5, "color": "amber" },
+        { "choice": 6, "color": "red" }
+      ]
+    },
+    { "id": "audience", "label": "Audience", "parameter": "perspective", "choice": 1, "alternate": 0, "color": "blue" }
+  ],
   "home": {
     "layout": "dashboard",
     "components": [

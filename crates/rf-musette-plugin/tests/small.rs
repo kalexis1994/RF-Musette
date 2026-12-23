@@ -94,9 +94,7 @@ fn register_frames_follow_choice_order_and_show_the_open_ranks() {
                 let origins = match (index == REGISTER, size) {
                     (true, "medium") => ["17 32", "8 20", "17 20", "26 20", "17 8"],
                     (true, "large") => ["17.4 32", "8.4 20", "17.4 20", "26.4 20", "17.4 8"],
-                    (false, "medium") => {
-                        ["18 33.5", "18 24.5", "30.25 20", "18 15.5", "18 6.5"]
-                    }
+                    (false, "medium") => ["18 33.5", "18 24.5", "30.25 20", "18 15.5", "18 6.5"],
                     _ => dot_origins,
                 };
                 for (origin, sounding) in origins.into_iter().zip(ranks) {

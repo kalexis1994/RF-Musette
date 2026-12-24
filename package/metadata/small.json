@@ -46,11 +46,43 @@
     { "id": "audience", "label": "Audience", "parameter": "perspective", "choice": 1, "alternate": 0, "color": "blue" }
   ],
   "home": {
-    "layout": "dashboard",
-    "components": [
-      { "type": "program", "illustration_parameter": "register" },
-      { "type": "indicator", "parameter": "register", "label": "Reg" },
-      { "type": "indicator", "parameter": "tremolo", "label": "Trem" }
+    "layout": "instrument",
+    "sections": [
+      {"title": "Treble", "diagram": "illustrated", "controls": [
+        {"parameter": "register", "label": "Reg"},
+        {"parameter": "tremolo", "label": "Trem"},
+        {"parameter": "cassotto", "label": "Cass"}
+      ]},
+      {"title": "Bass", "diagram": "illustrated", "controls": [
+        {"parameter": "bass_register", "label": "Reg"},
+        {"parameter": "bass_system", "label": "Mode"},
+        {"parameter": "split_point", "label": "Split"}
+      ]},
+      {"title": "Bellows", "diagram": "bellows", "controls": [
+        {"parameter": "bellows_direction", "label": "Dir"},
+        {"parameter": "air_valve", "label": "Air"},
+        {"parameter": "bellows_travel", "label": "Travel"}
+      ]},
+      {"title": "Touch", "diagram": "illustrated", "controls": [
+        {"parameter": "key_touch", "label": "Touch"},
+        {"parameter": "auto_reverse", "label": "Auto Rev"},
+        {"parameter": "reversal_time", "label": "Reverse"}
+      ]},
+      {"title": "Reeds", "diagram": "illustrated", "controls": [
+        {"parameter": "reed_drift", "label": "Drift"},
+        {"parameter": "pitch_a4", "label": "A4"},
+        {"parameter": "attack_kick", "label": "Attack"}
+      ]},
+      {"title": "Microphones", "short_title": "Mics", "diagram": "illustrated", "controls": [
+        {"parameter": "mic_layout", "label": "Mics"},
+        {"parameter": "stereo_width", "label": "Width"},
+        {"parameter": "perspective", "label": "View"}
+      ]},
+      {"title": "Room", "diagram": "illustrated", "controls": [
+        {"parameter": "room_size", "label": "Size"},
+        {"parameter": "room_hardness", "label": "Hard"},
+        {"parameter": "room_level", "label": "Level"}
+      ]}
     ]
   },
   "menu": {
@@ -317,10 +349,10 @@
       "accent": "cyan",
       "illustration": "@mic",
       "controls": [
-        { "parameter": "mic_layout", "label": "Mic Setup" },
+        { "parameter": "mic_layout", "label": "Mic Setup", "frames": [ "@mic" ] },
         { "parameter": "stereo_width", "label": "Width", "widget": "fader", "format": "percent" },
         { "parameter": "perspective", "label": "Perspective" },
-        { "parameter": "room_size", "label": "Room Size", "widget": "knob" },
+        { "parameter": "room_size", "label": "Room Size", "widget": "knob", "frames": [ "@box" ] },
         { "parameter": "room_hardness", "label": "Hardness", "widget": "knob", "format": "percent" },
         { "parameter": "room_level", "label": "Room Gain", "widget": "fader" },
         { "parameter": "internal_treble", "label": "Treble Mic", "widget": "knob" },

@@ -53,10 +53,20 @@ fn register_frames_follow_choice_order_and_show_the_open_ranks() {
         .iter()
         .find(|page| page["page"] == "play")
         .unwrap();
+    let sections = ui["home"]["sections"].as_array().unwrap();
+    assert_eq!(sections[0]["controls"][0]["parameter"], SPECS[REGISTER].id);
     assert_eq!(
-        ui["home"]["components"][0]["illustration_parameter"],
-        SPECS[REGISTER].id
+        sections[1]["controls"][0]["parameter"],
+        SPECS[BASS_REGISTER].id
     );
+    let mut bindings = BTreeSet::new();
+    for section in sections {
+        for control in section["controls"].as_array().unwrap() {
+            let id = control["parameter"].as_str().unwrap();
+            assert!(SPECS.iter().any(|spec| spec.id == id));
+            assert!(bindings.insert(id), "duplicate Home binding {id}");
+        }
+    }
     for index in [REGISTER, BASS_REGISTER] {
         let spec = &SPECS[index];
         let control = play["controls"]

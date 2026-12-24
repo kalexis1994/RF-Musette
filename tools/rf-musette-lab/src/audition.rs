@@ -91,13 +91,12 @@ pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
         .join("target/release")
         .join(format!("rackforge-store{}", std::env::consts::EXE_SUFFIX));
     let store_root = library.join("plugin-store");
-    // Same-version replacement is restricted to our marked development library.
+    // Use the local package path without granting official installer privileges.
     checked(
         Command::new(&store)
             .arg("install-local")
             .arg(&archive)
-            .arg(&store_root)
-            .arg("--replace"),
+            .arg(&store_root),
     )?;
     checked(Command::new(&store).arg("enable").arg(ID).arg(&store_root))?;
     let installed = store_root
